@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Skincare Course</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: #fff;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            background: #f0f8ff;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        h2 {
+            font-size: 28px;
+            color: #1e3c72;
+        }
+        .module {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            background: #2a5298;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        .module:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            background: #1e3c72;
+        }
+    </style>
+    <script>
+        function navigateTo(module) {
+            window.location.href = module + ".html";
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>General Skincare Course</h2>
+        <div class="module" onclick="navigateTo('module1')">Module 1: Understanding Your Skin</div>
+        <div class="module" onclick="navigateTo('module2')">Module 2: Building a Skincare Routine</div>
+        <div class="module" onclick="navigateTo('module3')">Module 3: Nutrition and Hydration</div>
+        <div class="module" onclick="navigateTo('module4')">Module 4: Understanding and Preventing Skin Issues</div>
+        <div class="module" onclick="navigateTo('module5')">Module 5: Advanced Skincare Treatments</div>
+        <div class="module" onclick="navigateTo('module6')">Module 6: Skin Protection</div>
+        <div class="module" onclick="navigateTo('module7')">Module 7: Lifestyle Tips for Radiant Skin</div>
+        <div class="module" onclick="navigateTo('module8')">Module 8: Common Skincare Myths and Misconceptions</div>
+    </div>
+</body>
+</html>

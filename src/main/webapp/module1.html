@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skincare Steps & Product Recommendation</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            color: black;
+        }
+        h2 {
+            color: #1e3c72;
+        }
+        .buttons, .product-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .button {
+            background: #2a5298;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .button:hover {
+            background: #1e3c72;
+        }
+        .video-container {
+            margin-top: 20px;
+            display: none;
+        }
+        .close-btn {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .drag-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .droppable {
+            width: 200px;
+            min-height: 150px;
+            padding: 10px;
+            background: #d0e4ff;
+            border: 2px dashed #1e3c72;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .draggable {
+            padding: 10px;
+            margin: 5px;
+            background: #2a5298;
+            color: white;
+            border-radius: 5px;
+            cursor: grab;
+        }
+        #routineDisplay, #feedbackDisplay {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        #completionMessage {
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+    <script>
+        function showVideo(videoSrc) {
+            document.getElementById("videoFrame").src = videoSrc;
+            document.getElementById("videoContainer").style.display = "block";
+        }
+        function closeVideo() {
+            document.getElementById("videoFrame").src = "";
+            document.getElementById("videoContainer").style.display = "none";
+        }
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+        function drop(ev, routine) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            ev.target.appendChild(document.getElementById(data));
+        }
+        function dropProduct(ev, skinType) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            ev.target.appendChild(document.getElementById(data));
+            document.getElementById("feedbackDisplay").innerText = "Great Choice!";
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Introduction to Skincare Steps</h2>
+        <div class="buttons">
+            <button class="button" onclick="showVideo('https://www.youtube.com/embed/VIDEO_ID1')">Cleansing</button>
+            <button class="button" onclick="showVideo('https://www.youtube.com/embed/VIDEO_ID2')">Exfoliating</button>
+            <button class="button" onclick="showVideo('https://www.youtube.com/embed/VIDEO_ID3')">Toning</button>
+            <button class="button" onclick="showVideo('https://www.youtube.com/embed/VIDEO_ID4')">Moisturizing</button>
+            <button class="button" onclick="showVideo('https://www.youtube.com/embed/VIDEO_ID5')">Sunscreen</button>
+        </div>
+        <div id="videoContainer" class="video-container">
+            <iframe id="videoFrame" width="100%" height="400px" frameborder="0" allowfullscreen></iframe>
+            <button class="close-btn" onclick="closeVideo()">Close</button>
+        </div>
+        
+        <h2>Build Your Skincare Routine</h2>
+        <div class="drag-container">
+            <div class="droppable" ondrop="drop(event, 'morning')" ondragover="allowDrop(event)">Morning Routine</div>
+            <div class="droppable" ondrop="drop(event, 'evening')" ondragover="allowDrop(event)">Evening Routine</div>
+        </div>
+        <div class="buttons">
+            <div id="cleanser" class="draggable" draggable="true" ondragstart="drag(event)">Cleanser</div>
+            <div id="toner" class="draggable" draggable="true" ondragstart="drag(event)">Toner</div>
+            <div id="moisturizer" class="draggable" draggable="true" ondragstart="drag(event)">Moisturizer</div>
+            <div id="sunscreen" class="draggable" draggable="true" ondragstart="drag(event)">Sunscreen</div>
+        </div>
+        <div id="routineDisplay"></div>
+        
+        <h2>Product Recommendation Activity</h2>
+        <div class="drag-container">
+            <div class="droppable" ondrop="dropProduct(event, 'dry')" ondragover="allowDrop(event)">Dry Skin</div>
+            <div class="droppable" ondrop="dropProduct(event, 'oily')" ondragover="allowDrop(event)">Oily Skin</div>
+        </div>
+        <div class="product-buttons">
+            <div id="creamyMoisturizer" class="draggable" draggable="true" ondragstart="drag(event)">Creamy Moisturizer</div>
+            <div id="oilFreeMoisturizer" class="draggable" draggable="true" ondragstart="drag(event)">Oil-Free Moisturizer</div>
+        </div>
+        <div id="feedbackDisplay"></div>
+    </div>
+</body>
+</html>

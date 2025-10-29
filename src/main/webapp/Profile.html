@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Skincare Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #f9fbe7);
+      padding: 40px 20px;
+    }
+
+    .profile-card {
+      background: #ffffff;
+      max-width: 850px;
+      margin: auto;
+      padding: 50px;
+      border-radius: 25px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .profile-card:hover {
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile-photo-container {
+      text-align: center;
+      position: relative;
+    }
+
+    .profile-photo-container img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #26a69a;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-photo-container img:hover {
+      transform: scale(1.05);
+    }
+
+    .edit-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #26a69a;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .edit-btn:hover {
+      background-color: #00796b;
+    }
+
+    .info-section {
+      margin-top: 40px;
+    }
+
+    .info-section h2 {
+      color: #004d40;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .info-section p {
+      font-size: 17px;
+      color: #333;
+      line-height: 1.8;
+      margin: 10px 0;
+    }
+
+    .section-title {
+      font-weight: bold;
+      margin-top: 30px;
+      color: #00695c;
+      font-size: 20px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: #ccc;
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-card">
+    <div class="profile-photo-container">
+      <img id="profileImage" src="https://via.placeholder.com/150?text=Profile" alt="Profile Photo" />
+      <label class="edit-btn" for="photoInput">Edit Photo</label>
+      <input type="file" id="photoInput" accept="image/*" />
+    </div>
+
+    <div class="info-section">
+      <h2 id="displayName"></h2>
+      <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+      <p><strong>Phone:</strong> <span id="displayPhone"></span></p>
+
+      <hr>
+      <h4 class="section-title">Skin Profile</h4>
+      <p><strong>Skin Type:</strong> <span id="displaySkinType"></span></p>
+      <p><strong>Skin Concerns:</strong> <span id="displayConcerns"></span></p>
+      <p><strong>Routine Follower:</strong> <span id="displayRoutine"></span></p>
+
+      <hr>
+      <h4 class="section-title">Lifestyle & Goals</h4>
+      <p><strong>Lifestyle:</strong> <span id="displayLifestyle"></span></p>
+      <p><strong>Allergies:</strong> <span id="displayAllergies"></span></p>
+      <p><strong>Goals:</strong> <span id="displayGoals"></span></p>
+    </div>
+  </div>
+
+  <script>
+    // Load profile data from localStorage
+    const getValue = (key) => localStorage.getItem(key) || '—';
+    document.getElementById('displayName').textContent = getValue('name');
+    document.getElementById('displayEmail').textContent = getValue('email');
+    document.getElementById('displayPhone').textContent = getValue('phone');
+    document.getElementById('displaySkinType').textContent = getValue('skinType');
+    document.getElementById('displayConcerns').textContent = getValue('skinConcerns');
+    document.getElementById('displayRoutine').textContent = getValue('routine');
+    document.getElementById('displayLifestyle').textContent = getValue('lifestyle');
+    document.getElementById('displayAllergies').textContent = getValue('allergies');
+    document.getElementById('displayGoals').textContent = getValue('goals');
+
+    // Restore profile photo if saved
+    const savedPhoto = localStorage.getItem('profilePhoto');
+    if (savedPhoto) {
+      document.getElementById('profileImage').src = savedPhoto;
+    }
+
+    // Photo change
+    const photoInput = document.getElementById('photoInput');
+    const profileImage = document.getElementById('profileImage');
+    photoInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          profileImage.src = e.target.result;
+          localStorage.setItem('profilePhoto', e.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+             background: azure;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+            overflow: hidden;
+            position: relative;
+        }
+        h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            color:#C71585;
+        }
+        .checkmark-wrapper {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            animation: pop 0.6s ease-in-out;
+        }
+        .checkmark {
+            font-size: 70px;
+            color: #28a745;
+        }
+        p {
+            font-size: 22px;
+            margin-top: 10px;
+            max-width: 600px;
+            line-height: 1.6;
+            color:#C71585
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .home-btn {
+            background: white;
+            color: #c71585;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            margin-top: 20px;
+            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .home-btn:hover {
+            background: #ccccb3;
+            color: #000;
+            transform: scale(1.1);
+        }
+        .celebration {
+            position: absolute;
+            animation: burst 1.5s ease-out infinite;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: gold;
+            border-radius: 50%;
+        }
+        .star {
+            width: 15px;
+            height: 15px;
+            background: yellow;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        @keyframes burst {
+            from { transform: translateY(0) scale(1); opacity: 1; }
+            to { transform: translateY(-150px) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="checkmark-wrapper">
+        <div class="checkmark">✔</div>
+    </div>
+    <h1>Order Confirmed!</h1>
+    <p>Thank you for shopping with us. Your order has been placed successfully and will be delivered soon.</p>
+    <button class="home-btn" onclick="goHome()">Go to Home</button>
+    
+    <script>
+        function goHome() {
+            window.location.href = "Homepage.html";
+        }
+        
+        function createCelebration() {
+            for (let i = 0; i < 30; i++) {
+                let confetti = document.createElement("div");
+                let types = ["dot", "star"];
+                confetti.classList.add("celebration", types[Math.floor(Math.random() * types.length)]);
+                document.body.appendChild(confetti);
+                confetti.style.left = Math.random() * window.innerWidth + "px";
+                confetti.style.top = Math.random() * window.innerHeight + "px";
+                confetti.style.animationDuration = (Math.random() * 2 + 1) + "s";
+                confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        }
+        setInterval(createCelebration, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Type Selection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+            position: relative; /* To make sure the link is positioned relative to the body */
+        }
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        h4 {
+            color: #333;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        input[type="number"] {
+            margin-right: 10px;
+        }
+        input[type="submit"] {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        
+        /* Style for the link to make it look like a button */
+        .top-right-link {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px; /* Same as a button's padding */
+            background-color: blue; /* Red color for the link */
+            color: white; /* White text color */
+            border: none; /* Remove any border */
+            border-radius: 5px; /* Rounded corners */
+            text-decoration: none; /* Remove underline */
+            font-size: 1em; /* Adjust font size */
+            text-align: center; /* Center align text */
+        }
+        
+        .top-right-link:hover {
+            background-color: #cc0000; /* Darker red when hovered */
+        }
+    </style>
+</head>
+<body>
+
+<!-- Link at the top right corner -->
+<a href="knowaboutskin.html" class="top-right-link">Determining your skin type</a>
+
+<h1>Skincare Inputs from Users for Analysis</h1>
+
+<div class="form-container">
+    <form>
+        <h4>What is your skin type?</h4>
+        
+        <input type="radio" name="skinType" value="Dry"> Dry<br>
+        <input type="radio" name="skinType" value="Oily"> Oily<br>
+        <input type="radio" name="skinType" value="Combination"> Combination<br>
+        <input type="radio" name="skinType" value="Normal"> Normal<br>
+        <input type="checkbox" name="Sensitive" value="Sensitive"> Sensitive<br>
+        
+        <h4>Skin Concerns</h4>
+        <input type="checkbox" name="acne" value="acne"> Acne<br>
+        <input type="checkbox" name="pigmentation" value="pigmentation"> Pigmentation<br>
+        <input type="checkbox" name="other" value="other"> Other<br>
+        
+        <h4>Age</h4>
+        <input type="number" id="age" name="age" min="0" max="120" required><br>
+        
+        <h4>Gender</h4>
+        <input type="radio" name="gender" value="male"> Male<br>
+        <input type="radio" name="gender" value="female"> Female<br>
+
+        <input type="submit">
+    </form>
+</div>
+
+</body>
+</html>
